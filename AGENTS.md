@@ -5,6 +5,7 @@ This is Tan Hong Ming’s personal academic website for NUS Business School. Git
 ## Current design and content
 
 - The one-page redesign opens with **How to decide?** and **What’s the least it takes to decide well?** The layout uses a borderless blue-to-white gradient, a circular portrait, a shared content width, IBM Plex Sans for body text and the main headline, and Source Serif 4 for section headings.
+- The sticky navigation uses a translucent white background and a subtle blur so the gradient shows through. The hero links share the same styling and underline on hover.
 - Keep the full biography visible under About me. The page order after the bio is Teaching Awards, Publications, Media, Teaching, Industry, and Contact.
 - Publications contains the complete bibliography, with jump links for papers, cases/chapters/books, and working papers. Link directly to papers and publishers. **Investment-Induced Asymmetry in Dynamic Information Acquisition** is the current title. Its existing SSRN record at `https://ssrn.com/abstract=3141043` still uses the earlier title, *Risky Investments under Static and Dynamic Information Acquisition*.
 - Teaching leads with the author’s approach to humour, clarity, and practical examples, followed by education scholarship. The full course history is in a native disclosure. Teaching awards have their own menu destination.

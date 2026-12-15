@@ -47,6 +47,7 @@
             --link: #174b9c;
             --link-hover: #103875;
             --hairline: #dce4ee;
+            --nav-glass: rgb(255 255 255 / 72%);
             --chip-bg: #f3f6fa;
             --max-width: 1000px;
             --gutter: 24px;
@@ -90,10 +91,10 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: var(--bg);
+            background: var(--nav-glass);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--hairline);
+            border-bottom: 1px solid rgb(220 228 238 / 65%);
         }
 
         .topbar-inner,
@@ -250,7 +251,6 @@
         }
 
         .hero-links a { font-size: 15px; font-weight: 600; }
-        .hero-links a:first-child { text-decoration: underline; text-underline-offset: 4px; }
 
         /* ---------- Sections ---------- */
         main { padding-bottom: 64px; }
