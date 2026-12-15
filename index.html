@@ -3,8 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tan Hong Ming @ NUS</title>
-    <meta name="description" content="Tan Hong Ming — Assistant Dean (Digital Operations), Deputy Head and Senior Lecturer, Department of Analytics and Operations, NUS Business School.">
+    <title>Tan Hong Ming | Operations Research &amp; Analytics Education at NUS</title>
+    <meta name="description" content="Tan Hong Ming is a Senior Lecturer at NUS Business School studying information acquisition, decision-making, and how we teach and assess analytics.">
+    <link rel="canonical" href="https://thm.sg/">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://thm.sg/",
+        "mainEntity": {
+            "@type": "Person",
+            "name": "Tan Hong Ming",
+            "url": "https://thm.sg/",
+            "image": "https://thm.sg/assets/img/profile-img2.jpg",
+            "jobTitle": "Senior Lecturer",
+            "worksFor": { "@type": "Organization", "name": "NUS Business School" },
+            "sameAs": [
+                "https://iora.nus.edu.sg/people-p/tan-hong-ming/",
+                "https://www.linkedin.com/in/7hm/",
+                "https://github.com/tanhm07"
+            ]
+        }
+    }
+    </script>
 
     <!-- Favicons -->
     <link href="assets/img/favicon.png" rel="icon">
@@ -12,30 +33,32 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --bg: #FBFAF7;
+            --bg: #ffffff;
             --surface: #FFFFFF;
-            --ink: #1F2430;
-            --muted: #5B6472;
-            --faint: #8A919C;
-            --accent: #1E3A5F;
-            --accent-soft: #EDF2F8;
-            --link: #205A8A;
-            --link-hover: #163E60;
-            --hairline: #E8E4DC;
-            --chip-bg: #F3F1EC;
-            --max-width: 880px;
-            --serif: 'Fraunces', Georgia, serif;
-            --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --ink: #16243a;
+            --muted: #485970;
+            --faint: #596c86;
+            --accent: #174b9c;
+            --accent-soft: #eaf1fc;
+            --link: #174b9c;
+            --link-hover: #103875;
+            --hairline: #dce4ee;
+            --chip-bg: #f3f6fa;
+            --max-width: 1000px;
+            --gutter: 24px;
+            --serif: 'Source Serif 4', Georgia, serif;
+            --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
         * { box-sizing: border-box; }
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 76px;
         }
 
         body {
@@ -44,7 +67,9 @@
             font-size: 16px;
             line-height: 1.65;
             color: var(--ink);
-            background-color: var(--bg);
+            background:
+                radial-gradient(ellipse 900px 480px at 22% 60px, var(--accent-soft), transparent),
+                var(--bg);
             -webkit-font-smoothing: antialiased;
         }
 
@@ -65,16 +90,19 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(251, 250, 247, 0.92);
+            background: var(--bg);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--hairline);
         }
 
+        .topbar-inner,
+        main {
+            width: min(calc(100% - 2 * var(--gutter)), var(--max-width));
+            margin-inline: auto;
+        }
+
         .topbar-inner {
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: 0 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -90,11 +118,16 @@
             white-space: nowrap;
         }
 
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
         .brand:hover { text-decoration: none; color: var(--accent); }
 
         .nav-links {
             display: flex;
-            gap: 4px;
+            gap: 2px;
             list-style: none;
             margin: 0;
             padding: 0;
@@ -102,7 +135,7 @@
 
         .nav-links a {
             display: block;
-            padding: 8px 11px;
+            padding: 8px clamp(5px, 0.9vw, 11px);
             font-size: 14px;
             font-weight: 500;
             color: var(--muted);
@@ -115,7 +148,7 @@
             text-decoration: none;
         }
 
-        .nav-links a.active {
+        .nav-links a[aria-current="location"] {
             color: var(--accent);
             background: var(--accent-soft);
         }
@@ -129,130 +162,102 @@
             color: var(--ink);
         }
 
-        /* ---------- Hero ---------- */
+        /* ---------- Introduction ---------- */
         .hero {
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: 72px 24px 56px;
-            display: flex;
-            align-items: center;
-            gap: 56px;
+            display: grid;
+            grid-template-columns: max-content minmax(0, 1fr);
+            align-items: start;
+            gap: clamp(20px, 3vw, 36px);
+            padding: clamp(40px, 6vw, 72px) 0 30px;
+            border: 0;
         }
 
-        .hero-text { flex: 1; }
+        .hero-identity {
+            display: grid;
+            justify-items: start;
+            gap: 14px;
+        }
 
-        .hero-kicker {
-            font-size: 13px;
+        .hero-photo {
+            display: block;
+            width: 216px;
+            aspect-ratio: 1;
+            flex-shrink: 0;
+            object-fit: cover;
+            object-position: center 38%;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            padding: 3px;
+            background: var(--bg);
+        }
+
+        .hero-name {
+            font-size: clamp(19px, 3vw, 25px);
+            font-weight: 700;
+            line-height: 1.2;
+            margin: 0 0 4px;
+        }
+
+        .hero-affiliation {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .hero-affiliation span { display: block; white-space: nowrap; }
+
+        .hero h1 {
+            font-family: var(--sans);
+            font-size: clamp(44px, 7vw, 88px);
+            font-weight: 700;
+            line-height: 1;
+            margin: 0 0 12px;
+            color: var(--accent);
+            letter-spacing: -0.055em;
+        }
+
+        .hero-tagline {
+            font-size: clamp(19px, 3vw, 28px);
+            line-height: 1.3;
             font-weight: 600;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--faint);
             margin: 0 0 14px;
         }
 
-        .hero h1 {
-            font-family: var(--serif);
-            font-size: 52px;
-            font-weight: 700;
-            line-height: 1.08;
-            margin: 0 0 16px;
-            color: var(--ink);
-            letter-spacing: -0.01em;
-        }
-
-        .hero-roles {
-            font-size: 19px;
+        .hero-summary {
             color: var(--muted);
-            margin: 0 0 28px;
-            min-height: 1.65em;
+            margin: 0 0 24px;
         }
 
-        .hero-roles .typed-text {
-            color: var(--accent);
-            font-weight: 600;
+        .bio {
+            margin-bottom: 24px;
+            padding: 0;
+            border: 0;
         }
 
-        .hero-roles .cursor {
-            display: inline-block;
-            width: 2px;
-            background: var(--accent);
-            animation: blink 1s step-end infinite;
-            margin-left: 1px;
-        }
-
-        @keyframes blink { 50% { opacity: 0; } }
+        .bio .section-title { font-size: 20px; margin-bottom: 8px; }
+        .bio .prose p:last-child { margin-bottom: 0; }
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .hero-roles .cursor { animation: none; }
         }
 
         .hero-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
-            align-items: center;
+            align-items: baseline;
+            gap: 8px 22px;
         }
 
-        .hero-links a {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 9px 16px;
-            font-size: 14px;
-            font-weight: 500;
-            border: 1px solid var(--hairline);
-            border-radius: 8px;
-            background: var(--surface);
-            color: var(--ink);
-        }
-
-        .hero-links a:hover {
-            text-decoration: none;
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .hero-links a.primary {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #fff;
-        }
-
-        .hero-links a.primary:hover {
-            background: var(--link-hover);
-            color: #fff;
-        }
-
-        .hero-links svg {
-            width: 16px;
-            height: 16px;
-            fill: currentColor;
-        }
-
-        .hero-photo {
-            flex-shrink: 0;
-        }
-
-        .hero-photo img {
-            width: 240px;
-            height: 240px;
-            object-fit: cover;
-            border-radius: 50%;
-            box-shadow: 0 8px 28px rgba(31, 36, 48, 0.18);
-            border: 4px solid var(--surface);
-        }
+        .hero-links a { font-size: 15px; font-weight: 600; }
+        .hero-links a:first-child { text-decoration: underline; text-underline-offset: 4px; }
 
         /* ---------- Sections ---------- */
-        main {
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: 0 24px 64px;
-        }
+        main { padding-bottom: 64px; }
 
         section {
             padding: 48px 0 8px;
-            scroll-margin-top: 72px;
+
             border-top: 1px solid var(--hairline);
         }
 
@@ -282,7 +287,27 @@
             max-width: 72ch;
         }
 
+        .course-history {
+            margin: 24px 0;
+            border-block: 1px solid var(--hairline);
+        }
+
+        .course-history summary {
+            padding: 12px 0;
+            cursor: pointer;
+            color: var(--link);
+            font-weight: 600;
+        }
+
         /* ---------- Publication lists ---------- */
+        .publication-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 20px;
+            margin-bottom: 28px;
+        }
+
+        .publication-links a { text-decoration: underline; text-underline-offset: 3px; }
         .pub-list {
             list-style: none;
             margin: 0;
@@ -408,41 +433,6 @@
         .contact-card p:last-child { margin: 0; }
         .contact-card strong { color: var(--ink); }
 
-        .cta {
-            background: var(--accent);
-            color: #fff;
-            text-align: center;
-            padding: 64px 24px;
-        }
-
-        .cta h2 {
-            font-family: var(--serif);
-            font-size: 30px;
-            font-weight: 600;
-            margin: 0 0 10px;
-        }
-
-        .cta p {
-            margin: 0 0 28px;
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 16px;
-        }
-
-        .cta a {
-            display: inline-block;
-            padding: 13px 30px;
-            background: #fff;
-            color: var(--accent);
-            font-weight: 600;
-            font-size: 15px;
-            border-radius: 8px;
-        }
-
-        .cta a:hover {
-            text-decoration: none;
-            background: var(--accent-soft);
-        }
-
         /* ---------- Footer ---------- */
         footer {
             text-align: center;
@@ -454,12 +444,22 @@
 
         /* ---------- Mobile ---------- */
         @media (max-width: 760px) {
-            .nav-toggle { display: block; }
+            .topbar-inner {
+                height: auto;
+                min-height: 60px;
+                flex-wrap: wrap;
+            }
 
-            .nav-links {
+            .nav-links { flex-wrap: wrap; }
+            .nav-links a { padding: 6px 8px; }
+            .topbar-inner > nav { width: 100%; }
+            .topbar[data-menu-ready] .topbar-inner > nav { width: auto; }
+            .topbar[data-menu-ready] .nav-toggle { display: block; }
+
+            .topbar[data-menu-ready] .nav-links {
                 display: none;
                 position: absolute;
-                top: 60px;
+                top: 100%;
                 left: 0;
                 right: 0;
                 flex-direction: column;
@@ -470,7 +470,7 @@
                 box-shadow: 0 12px 24px rgba(31, 36, 48, 0.08);
             }
 
-            .nav-links.open { display: flex; }
+            .topbar[data-menu-ready] .nav-links.open { display: flex; }
 
             .nav-links a {
                 padding: 13px 12px;
@@ -478,16 +478,16 @@
             }
 
             .hero {
-                flex-direction: column-reverse;
-                text-align: center;
-                gap: 32px;
-                padding: 48px 24px 40px;
+                grid-template-columns: 1fr;
+                gap: 24px;
+                padding-top: 28px;
             }
 
-            .hero h1 { font-size: 38px; }
-            .hero-roles { font-size: 17px; }
-            .hero-links { justify-content: center; }
-            .hero-photo img { width: 180px; height: 180px; }
+            .hero-identity { gap: 12px; }
+            .hero-affiliation { font-size: clamp(12px, 3.5vw, 14px); }
+
+            .hero-photo { width: clamp(120px, 32vw, 172px); }
+
 
             .section-title { font-size: 26px; }
 
@@ -505,54 +505,57 @@
         }
     </style>
 </head>
-<body>
+<body id="top">
 
     <header class="topbar">
         <div class="topbar-inner">
             <a class="brand" href="#top">Tan Hong Ming</a>
-            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-navigation">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             </button>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#research">Research</a></li>
-                <li><a href="#publications">Publications</a></li>
-                <li><a href="#teaching">Teaching</a></li>
-                <li><a href="#media">Media</a></li>
-                <li><a href="#consulting">Industry</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+            <nav aria-label="Main navigation">
+                <ul class="nav-links" id="site-navigation">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#awards">Awards</a></li>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="#media">Media</a></li>
+                    <li><a href="#education">Teaching</a></li>
+                    <li><a href="#consulting">Industry</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
         </div>
     </header>
 
-    <div class="hero" id="top">
-        <div class="hero-text">
-            <p class="hero-kicker">NUS Business School</p>
-            <h1>TAN Hong Ming</h1>
-            <p class="hero-roles">I'm a <span class="typed-text" data-typed-items="Assistant Dean, Deputy Head, Senior Lecturer"></span><span class="cursor">&nbsp;</span></p>
-            <div class="hero-links">
-                <a href="docs/CV Tan Hong Ming.pdf" target="_blank" class="primary">
-                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
-                    Curriculum Vitae
-                </a>
-                <a href="https://www.linkedin.com/in/7hm/" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                    LinkedIn
-                </a>
-                <a href="https://github.com/tanhm07" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
-                    GitHub
-                </a>
-            </div>
-        </div>
-        <div class="hero-photo">
-            <img src="assets/img/profile-img2.jpg" alt="Portrait of Tan Hong Ming">
-        </div>
-    </div>
-
     <main>
-        <section id="about">
-            <h2 class="section-title">About Me</h2>
+        <section class="hero">
+            <div class="hero-identity">
+                <img class="hero-photo" src="assets/img/profile-img2.jpg" alt="Portrait of Tan Hong Ming">
+                <div>
+                    <p class="hero-name">Tan Hong Ming</p>
+                    <p class="hero-affiliation">
+                        <span>Assistant Dean (Digital Operations)</span>
+                        <span>Deputy Head and Senior Lecturer</span>
+                        <span>Department of Analytics and Operations</span>
+                        <span>NUS Business School</span>
+                    </p>
+                </div>
+            </div>
+            <div>
+                <h1>How to decide?</h1>
+                <p class="hero-tagline">What’s the least it takes to decide well?</p>
+                <p class="hero-summary">I study when more data, a more complex model, or a new tool is worth using. I teach analytics with humour and examples students can use, and I study how to tell what they’ve learned.</p>
+                <div class="hero-links">
+                    <a href="#publications">Publications</a>
+                    <a href="#education">Teaching &amp; Education Scholarship</a>
+                    <a href="docs/CV Tan Hong Ming.pdf">CV</a>
+                    <a href="https://www.linkedin.com/in/7hm/">LinkedIn</a>
+                    <a href="https://github.com/tanhm07">GitHub</a>
+                </div>
+            </div>
+        </section>
+        <section class="bio" id="about" aria-labelledby="bio-title">
+            <h2 class="section-title" id="bio-title">About me</h2>
             <div class="prose">
                 <p>TAN Hong Ming serves as Assistant Dean (Digital Operations) at NUS Business School, National University of Singapore. In this role, he leads the planning, implementation, and optimisation of digital workflows across the School&rsquo;s academic, administrative, and research functions, ensuring that digital initiatives are strategic, efficient, and well coordinated.</p>
                 <p>He is also the Deputy Head and Senior Lecturer in the <a href="https://bschool.nus.edu.sg/analytics-operations/" target="_blank" rel="noopener">Department of Analytics and Operations</a> at the NUS Business School, National University of Singapore. In this capacity, he oversees departmental administration while teaching and coordinating courses across multiple programs, including the Executive MBA, MBA, MSc in Business Analytics (MSBA), Undergraduate (BBA), and MSc in Precision Health (YLL School of Medicine) programs. His contributions also extend to executive education, where he leads courses in AI such as AI for Leaders: Leveraging Data Analytics for Business, and Practical Decision Making Using Data Science.</p>
@@ -561,19 +564,28 @@
             </div>
         </section>
 
-        <section id="research">
-            <h2 class="section-title">Research</h2>
-            <div class="prose">
-                <p>As a researcher, my work spans multiple disciplines, including operations, education, aviation, and mental health, where I apply AI to solve real-world challenges. These projects highlight my expertise in utilizing complex statistical methods and data-driven approaches to address pressing business and societal problems, with a strong focus on leveraging technology to tackle real issues.</p>
-                <p>A significant aspect of my research also involves economic and statistical modeling. I am a firm believer in the power of simple models to explain complex real-world phenomena. By distilling intricate systems into their core components, these models offer valuable insights that inform decision-making and strategy development.</p>
-                <p>In summary, my research is defined by its interdisciplinary reach and practical applications through industry collaboration, highlighting my focus on using data analytics and simplified models to address real-world problems effectively.</p>
-            </div>
+        <section id="awards">
+            <h2 class="section-title">Teaching Awards</h2>
+            <ul class="row-list">
+                <li><span class="item-name"><a href="https://www.informs.org/Recognizing-Excellence/Community-Prizes/Data-Mining/Data-Mining-Society-Teaching-Award">INFORMS Data Mining Society Teaching Award 2026</a> · Second Place</span><span class="item-meta">INFORMS</span></li>
+                <li><span class="item-name"><a href="docs/MBA teaching Excellence 2425.pdf">Excellence in MBA Teaching AY24/25</a> (Top 3 Teaching Rating for Electives)</span><span class="item-meta">NUS Business School</span></li>
+                <li><span class="item-name">Annual Teaching Excellence Award 2025</span><span class="item-meta">NUS</span></li>
+                <li><span class="item-name">Teaching Excellence Award 2024</span><span class="item-meta">NUS Business School</span></li>
+                <li><span class="item-name">Teaching Excellence Award 2023</span><span class="item-meta">NUS Business School</span></li>
+                <li><span class="item-name">Outstanding Graduate Student Teaching Award</span><span class="item-meta">2018/2019, Department of Analytics and Operations, NUS Business School</span></li>
+                <li><span class="item-name">Letter of Commendation for Graduate Tutor</span><span class="item-meta">2016/2017, Department of Mathematics, NUS</span></li>
+            </ul>
         </section>
 
         <section id="publications">
-            <h2 class="section-title">Publications</h2>
+            <h2 class="section-title" id="research">Publications</h2>
+            <nav class="publication-links" aria-label="Publication categories">
+                <a href="#published-papers">Papers</a>
+                <a href="#published-cases">Cases, chapters &amp; books</a>
+                <a href="#working-papers">Working papers</a>
+            </nav>
 
-            <h3>Published Papers</h3>
+            <h3 id="published-papers">Published Papers</h3>
             <ul class="pub-list">
                 <li>
                     <a class="pub-title" href="https://arxiv.org/abs/2505.19165">OrgAccess: A Benchmark for Role Based Access Control in Organization Scale LLMs</a>
@@ -617,7 +629,7 @@
                 </li>
             </ul>
 
-            <h3>Published Cases, Chapters, Books</h3>
+            <h3 id="published-cases">Published Cases, Chapters, Books</h3>
             <ul class="pub-list">
                 <li>
                     <a class="pub-title" href="https://www.worldscientific.com/doi/10.1142/9789819833504_0004">Designing AI-Resistant Assessments in Predictive Analytics.</a>
@@ -662,7 +674,7 @@
                 </li>
             </ul>
 
-            <h3>Working Papers</h3>
+            <h3 id="working-papers">Working Papers</h3>
             <ul class="pub-list">
                 <li>
                     <a class="pub-title" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7377898">What Question Formats Resist AI Assistance? Evidence from Five Semesters of AI-Permitted Assessment</a>
@@ -670,7 +682,7 @@
                     <span class="pub-authors">Jiarong Gu, and Hong Ming Tan</span>
                 </li>
                 <li>
-                    <a class="pub-title" href="https://ssrn.com/abstract=3141043">Risky Investments under Static and Dynamic Information Acquisition</a> <span class="pub-venue">(Sep 9, 2022)</span>
+                    <a class="pub-title" href="https://ssrn.com/abstract=3141043">Investment-Induced Asymmetry in Dynamic Information Acquisition</a> <span class="pub-venue">(Sep 9, 2022)</span>
                     <span class="pub-authors">Jussi Keppo, Tianyue Shao, Hong Ming Tan, and Zhou Chao</span>
                 </li>
                 <li>
@@ -737,59 +749,10 @@
             </ul>
         </section>
 
-        <section id="teaching">
-            <h2 class="section-title">Teaching</h2>
-
-            <h3>Courses</h3>
-            <ul class="row-list">
-                <li><span class="item-name">BME5203 AI from Basics to Execution</span><span class="item-meta">26/27 Sem 1</span></li>
-                <li><span class="item-name">BMA5278 AI and Analytics in Business Field Projects</span><span class="item-meta">25/26 Sem 2</span></li>
-                <li><span class="item-name">BMA5278 AI and Analytics in Business Practice</span><span class="item-meta">25/26 Special Term 2</span></li>
-                <li><span class="item-name">DBA5115 The Analytics Founder</span><span class="item-meta">25/26 Sem 2</span></li>
-                <li><span class="item-name">BMS5205 Business Analytics</span><span class="item-meta">25/26 Sem 2</span></li>
-                <li><span class="item-name">BME5202 Opportunities in AI</span><span class="item-meta">24/25 Sem 1</span></li>
-                <li><span class="item-name">BMA5278 Business Insights through Industry Analysis</span><span class="item-meta">24/25 Sem 1</span></li>
-                <li><span class="item-name">PHM5014 Causal Inference in Precision Medicine</span><span class="item-meta">24/25 Sem 1</span></li>
-                <li><span class="item-name">PHM5006 Ethics, Regulation and Managerial Economics In Precision Medicine</span><span class="item-meta">23/24 Sem 2, 25/26 Sem 1</span></li>
-                <li><span class="item-name">DBA3803 Predictive Analytics in Business</span><span class="item-meta">23/24 Sem 2, 24/25, 25/26</span></li>
-                <li><span class="item-name">Economics Bootcamp for MSBA</span><span class="item-meta">2024, 2025, 2026</span></li>
-                <li><span class="item-name">Statistics Primer Workshops for MSc</span><span class="item-meta">2024, 2025, 2026</span></li>
-                <li><span class="item-name">AI in Talent Management and Organizational Design</span><span class="item-meta">2026</span></li>
-                <li><span class="item-name">AI For Leaders: Leveraging Data Analytics For Business</span><span class="item-meta">2023, 2024, 2025, 2026</span></li>
-                <li><span class="item-name">Practical Decision Making Using Data Science</span><span class="item-meta">2022</span></li>
-                <li><span class="item-name">Leading with Big Data Analytics and Machine Learning</span><span class="item-meta">2020, 2021, 2022, 2023</span></li>
-                <li><span class="item-name">General Management Programme</span><span class="item-meta">2022, 2024</span></li>
-                <li><span class="item-name">BMA5275 Analytics in Managerial Economics</span><span class="item-meta">22/23 Sem 1, 24/25 Sem 2, 25/26 Sem 1</span></li>
-                <li><span class="item-name">BME5201 Leading With Analytics</span><span class="item-meta">22/23 Sem 1, 23/24 Sem 1</span></li>
-                <li><span class="item-name">DBA5101 Analytics in Managerial Economics</span><span class="item-meta">18/19 Sem 1, 19/20 Sem 1, 20/21 Sem 1</span></li>
-                <li><span class="item-name">DAO1704 Decision Analytics Using Spreadsheets</span><span class="item-meta">18/19 Sem 2, 20/21 Sem 2, 21/22 Sem 1, 21/22 Sem 2, 22/23 Sem 1, 22/23 Sem 2, 24/25 Sem 2</span></li>
-                <li><span class="item-name">MA1101R Linear Algebra I</span><span class="item-meta">16/17 Sem 2</span></li>
-                <li><span class="item-name">MA1505 Mathematics I</span><span class="item-meta">16/17 Sem 1</span></li>
-            </ul>
-
-            <h3>Awards</h3>
-            <ul class="row-list">
-                <li><span class="item-name">INFORMS Data Mining Society Teaching Award 2026 -- Second Place</span><span class="item-meta">INFORMS</span></li>
-                <li><span class="item-name"><a href="docs/MBA teaching Excellence 2425.pdf">Excellence in MBA Teaching AY24/25</a> (Top 3 Teaching Rating for Electives)</span><span class="item-meta">NUS Business School</span></li>
-                <li><span class="item-name">Annual Teaching Excellence Award 2025</span><span class="item-meta">NUS</span></li>
-                <li><span class="item-name">Teaching Excellence Award 2024</span><span class="item-meta">NUS Business School</span></li>
-                <li><span class="item-name">Teaching Excellence Award 2023</span><span class="item-meta">NUS Business School</span></li>
-                <li><span class="item-name">Outstanding Graduate Student Teaching Award</span><span class="item-meta">2018/2019, Department of Analytics and Operations, NUS Business School</span></li>
-                <li><span class="item-name">Letter of Commendation for Graduate Tutor</span><span class="item-meta">2016/2017, Department of Mathematics, NUS</span></li>
-            </ul>
-
-            <h3>Pedagogy</h3>
-            <ul class="row-list">
-                <li><span class="item-name">Teaching with Cases: Engage, Energize, and Challenge Your Students</span><span class="item-meta">2023, Harvard Business Publishing Education</span></li>
-                <li><span class="item-name"><a href="http://cdtl.nus.edu.sg/ta-prog/" target="_blank" rel="noopener">Training Programme for Teaching Assistants</a></span><span class="item-meta">2016, NUS</span></li>
-                <li><span class="item-name"><a href="http://www.tp.edu.sg/centres/learning-academy/programmes" target="_blank" rel="noopener">Teaching in Higher Education Certificate (THEC)</a></span><span class="item-meta">2014, Temasek Polytechnic</span></li>
-            </ul>
-        </section>
-
         <section id="media">
             <h2 class="section-title">Media Mentions and Engagements</h2>
             <ul class="media-list">
-                <li>    
+                <li>
                     <a href="https://www.sc.com/en/news/corporate-investment-banking/the-ai-value-gap-global-trade/">The AI Value Gap: Global Trade</a>
                     <span class="media-meta">Dec 11, 2026 &middot; Standard Chartered</span>
                 </li>
@@ -836,6 +799,57 @@
             </ul>
         </section>
 
+        <section id="education">
+            <h2 class="section-title">Teaching</h2>
+            <h3 id="teaching">Teaching approach</h3>
+            <div class="prose">
+                <p>I think of teaching as a little like stand-up. I plan my jokes alongside the examples and exercises. I want students to laugh, feel comfortable asking questions, and remember the idea behind the joke.</p>
+                <p>I start with an example students can follow and build up to the more technical material. Cases, spreadsheets, and applied projects give students a chance to work through problems they might actually encounter. I want them to leave class able to explain an idea in their own words and use it somewhere else.</p>
+            </div>
+
+            <h3>Education scholarship</h3>
+            <div class="prose">
+                <p>My education research focuses on how we teach analytics and how we assess what students learn. In one study, I use five semesters of analytics assessments to examine which question formats still reveal student understanding when AI is available. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7377898">Read the assessment study.</a></p>
+                <p>I’ve also written about <a href="https://www.worldscientific.com/doi/10.1142/9789819833504_0004">designing assessments in predictive analytics</a> and <a href="https://link.springer.com/chapter/10.1007/978-981-19-5135-0_2">using technology to teach with cases</a>.</p>
+            </div>
+
+            <details class="course-history" id="courses">
+                <summary>Courses I’ve taught (23)</summary>
+                <ul class="row-list">
+                    <li><span class="item-name">BME5203 AI from Basics to Execution</span><span class="item-meta">26/27 Sem 1</span></li>
+                    <li><span class="item-name">BMA5278 AI and Analytics in Business Field Projects</span><span class="item-meta">25/26 Sem 2</span></li>
+                    <li><span class="item-name">BMA5278 AI and Analytics in Business Practice</span><span class="item-meta">25/26 Special Term 2</span></li>
+                    <li><span class="item-name">DBA5115 The Analytics Founder</span><span class="item-meta">25/26 Sem 2</span></li>
+                    <li><span class="item-name">BMS5205 Business Analytics</span><span class="item-meta">25/26 Sem 2</span></li>
+                    <li><span class="item-name">BME5202 Opportunities in AI</span><span class="item-meta">24/25 Sem 1</span></li>
+                    <li><span class="item-name">BMA5278 Business Insights through Industry Analysis</span><span class="item-meta">24/25 Sem 1</span></li>
+                    <li><span class="item-name">PHM5014 Causal Inference in Precision Medicine</span><span class="item-meta">24/25 Sem 1</span></li>
+                    <li><span class="item-name">PHM5006 Ethics, Regulation and Managerial Economics In Precision Medicine</span><span class="item-meta">23/24 Sem 2, 25/26 Sem 1</span></li>
+                    <li><span class="item-name">DBA3803 Predictive Analytics in Business</span><span class="item-meta">23/24 Sem 2, 24/25, 25/26</span></li>
+                    <li><span class="item-name">Economics Bootcamp for MSBA</span><span class="item-meta">2024, 2025, 2026</span></li>
+                    <li><span class="item-name">Statistics Primer Workshops for MSc</span><span class="item-meta">2024, 2025, 2026</span></li>
+                    <li><span class="item-name">AI in Talent Management and Organizational Design</span><span class="item-meta">2026</span></li>
+                    <li><span class="item-name">AI For Leaders: Leveraging Data Analytics For Business</span><span class="item-meta">2023, 2024, 2025, 2026</span></li>
+                    <li><span class="item-name">Practical Decision Making Using Data Science</span><span class="item-meta">2022</span></li>
+                    <li><span class="item-name">Leading with Big Data Analytics and Machine Learning</span><span class="item-meta">2020, 2021, 2022, 2023</span></li>
+                    <li><span class="item-name">General Management Programme</span><span class="item-meta">2022, 2024</span></li>
+                    <li><span class="item-name">BMA5275 Analytics in Managerial Economics</span><span class="item-meta">22/23 Sem 1, 24/25 Sem 2, 25/26 Sem 1</span></li>
+                    <li><span class="item-name">BME5201 Leading With Analytics</span><span class="item-meta">22/23 Sem 1, 23/24 Sem 1</span></li>
+                    <li><span class="item-name">DBA5101 Analytics in Managerial Economics</span><span class="item-meta">18/19 Sem 1, 19/20 Sem 1, 20/21 Sem 1</span></li>
+                    <li><span class="item-name">DAO1704 Decision Analytics Using Spreadsheets</span><span class="item-meta">18/19 Sem 2, 20/21 Sem 2, 21/22 Sem 1, 21/22 Sem 2, 22/23 Sem 1, 22/23 Sem 2, 24/25 Sem 2</span></li>
+                    <li><span class="item-name">MA1101R Linear Algebra I</span><span class="item-meta">16/17 Sem 2</span></li>
+                    <li><span class="item-name">MA1505 Mathematics I</span><span class="item-meta">16/17 Sem 1</span></li>
+                </ul>
+            </details>
+
+            <h3>Pedagogy</h3>
+            <ul class="row-list">
+                <li><span class="item-name">Teaching with Cases: Engage, Energize, and Challenge Your Students</span><span class="item-meta">2023, Harvard Business Publishing Education</span></li>
+                <li><span class="item-name"><a href="http://cdtl.nus.edu.sg/ta-prog/" target="_blank" rel="noopener">Training Programme for Teaching Assistants</a></span><span class="item-meta">2016, NUS</span></li>
+                <li><span class="item-name"><a href="http://www.tp.edu.sg/centres/learning-academy/programmes" target="_blank" rel="noopener">Teaching in Higher Education Certificate (THEC)</a></span><span class="item-meta">2014, Temasek Polytechnic</span></li>
+            </ul>
+        </section>
+
         <section id="consulting">
             <h2 class="section-title">Consulting and Industry Projects</h2>
             <div class="prose">
@@ -863,84 +877,53 @@
             <h2 class="section-title">Contact</h2>
             <div class="contact-card">
                 <p><strong>Office:</strong> Mochtar Raidy Building, BIZ1-08-72, 15 Kent Ridge Drive, Singapore 119245</p>
-                <p><strong>Email:</strong> thm at nus dot edu dot sg</p>
+                <p>For research, teaching, and industry collaborations, <a href="mailto:thm@nus.edu.sg">email me at thm@nus.edu.sg</a>.</p>
             </div>
         </section>
     </main>
-
-    <div class="cta">
-        <h2>Ready to Start a Project?</h2>
-        <p>Contact me to discuss your project requirements and goals.</p>
-        <a href="mailto:thm@nus.edu.sg">Get in Touch</a>
-    </div>
 
     <footer>
         <p>&copy; Tan Hong Ming. All rights reserved.</p>
     </footer>
 
     <script>
-        // Typed hero roles (replaces typed.js vendor dependency)
-        (function () {
-            const el = document.querySelector('.typed-text');
-            if (!el) return;
-            const items = el.getAttribute('data-typed-items').split(',').map(s => s.trim());
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                el.textContent = items[0];
-                return;
-            }
-            let itemIdx = 0, charIdx = 0, deleting = false;
-            function tick() {
-                const word = items[itemIdx];
-                charIdx += deleting ? -1 : 1;
-                el.textContent = word.slice(0, charIdx);
-                let delay = deleting ? 50 : 100;
-                if (!deleting && charIdx === word.length) {
-                    delay = 2000;
-                    deleting = true;
-                } else if (deleting && charIdx === 0) {
-                    deleting = false;
-                    itemIdx = (itemIdx + 1) % items.length;
-                    delay = 400;
-                }
-                setTimeout(tick, delay);
-            }
-            tick();
-        })();
+        const header = document.querySelector('.topbar');
+        const toggle = header.querySelector('.nav-toggle');
+        const links = header.querySelector('.nav-links');
 
-        // Mobile nav toggle
-        (function () {
-            const toggle = document.querySelector('.nav-toggle');
-            const links = document.querySelector('.nav-links');
-            toggle.addEventListener('click', () => {
-                const open = links.classList.toggle('open');
-                toggle.setAttribute('aria-expanded', open);
-            });
-            links.addEventListener('click', (e) => {
-                if (e.target.tagName === 'A') {
-                    links.classList.remove('open');
-                    toggle.setAttribute('aria-expanded', 'false');
+        function setMenu(open) {
+            links.classList.toggle('open', open);
+            toggle.setAttribute('aria-expanded', String(open));
+        }
+
+        function updateCurrentLink() {
+            const current = window.location.hash || '#about';
+            let target = current;
+            if (['#research', '#published-papers', '#published-cases', '#working-papers'].includes(current)) target = '#publications';
+            if (current === '#teaching' || current === '#courses') target = '#education';
+            if (current === '#courses') document.getElementById('courses').open = true;
+            links.querySelectorAll('a').forEach(link => {
+                if (link.hash === target) {
+                    link.setAttribute('aria-current', 'location');
+                } else {
+                    link.removeAttribute('aria-current');
                 }
             });
-        })();
+        }
 
-        // Highlight nav link for the section in view
-        (function () {
-            const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-            const sections = [...navLinks].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-            const byId = {};
-            navLinks.forEach(a => { byId[a.getAttribute('href').slice(1)] = a; });
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    const link = byId[entry.target.id];
-                    if (!link) return;
-                    if (entry.isIntersecting) {
-                        navLinks.forEach(a => a.classList.remove('active'));
-                        link.classList.add('active');
-                    }
-                });
-            }, { rootMargin: '-30% 0px -60% 0px' });
-            sections.forEach(s => observer.observe(s));
-        })();
+        toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+        header.addEventListener('click', event => {
+            if (event.target.closest('a')) setMenu(false);
+        });
+        header.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && links.classList.contains('open')) {
+                setMenu(false);
+                toggle.focus();
+            }
+        });
+        window.addEventListener('hashchange', updateCurrentLink);
+        updateCurrentLink();
+        header.setAttribute('data-menu-ready', '');
     </script>
 </body>
 </html>
