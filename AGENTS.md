@@ -4,7 +4,7 @@ This is Tan Hong Ming’s personal academic website for NUS Business School. Git
 
 ## Current design and content
 
-- The one-page redesign opens with **How to decide?** and **What’s the least it takes to decide well?** The layout uses a borderless blue-to-white gradient, a circular portrait, a shared content width, IBM Plex Sans for body text and the main headline, and Source Serif 4 for section headings.
+- The one-page redesign opens with **How to decide?** and **What does it take to decide well?** The layout uses a borderless blue-to-white gradient, a circular portrait, a shared content width, IBM Plex Sans for body text and the main headline, and Source Serif 4 for section headings.
 - The sticky navigation uses a translucent white background and a subtle blur so the gradient shows through. The hero links share the same styling and underline on hover.
 - Keep the full biography visible under About me. The page order after the bio is Teaching Awards, Publications, Media, Teaching, Industry, and Contact.
 - The first-person bio opens with the Assistant Dean (Digital Operations) remit for academic and administrative work and the NUS Business School AI Showcase. It covers analytics and AI teaching for executives and students, the Teaching Excellence Committee chair role, and advisory roles including BACT and GLOW. The research paragraph connects simple models and applied data and AI to concrete decisions in investing, shipping, data centre operations, and pilot training. The portrait block lists the Teaching Excellence Committee chair appointment.
